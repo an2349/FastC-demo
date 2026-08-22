@@ -64,7 +64,7 @@ Nếu không có `liburing`, FastC2 tự động sử dụng `recvmmsg` làm bac
 ## Cài đặt
 
 ```bash
-git clone https://github.com/an2349/wifi_sensing.git
+git clone 
 cd wifi_sensing
 
 cmake --preset release
