@@ -1,4 +1,13 @@
-/include/wifi_sensing_base_udp_packet.h
-/include/Csiprocessor.h
-/include/MQTT_flag.h
 
+build/
+cmake-build-*/
+compile_commands.json
+
+*.csi
+*.truth.json
+*.log
+.idea/
+.vscode/
+*.swp
+
+tests/

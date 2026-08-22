@@ -1,0 +1,56 @@
+# Cấu hình hiện trường cho fastc2.
+#
+# QUY TẮC LẮP ĐẶT (đọc trước khi khoan tường):
+#
+#   - Node phải cao hơn (trần + chiều cao ngực)/2 để nghiệm gương rơi ra ngoài
+#     phòng. Với trần 2.8 m và ngực 1.2 m thì node phải cao hơn 2.0 m.
+#   - Các node nên lệch độ cao nhau để trục đứng có độ phân giải tốt.
+#   - Sai số toạ độ ±10 cm là chấp nhận được (thước dây đủ dùng); nguyên tắc là
+#     sai số khảo sát nên dưới ~1/5 sai số đo cự ly.
+#
+# Hệ trục: x, z là mặt sàn, y là chiều cao. Đơn vị mét.
+
+[room]
+bounds = { x = [-5.0, 5.0], y = [0.0, 2.8], z = [-5.0, 5.0] }
+
+[topology]
+mode = "shared_ap"          # shared_ap | colocated_tx | mesh
+
+# Phương án bảo mật A: UDP CSI không xác thực. Mặc định chỉ cho máy cục bộ.
+# Khi nối ESP32, đổi udp_bind thành IP LAN của máy chạy FastC2 và liệt kê đúng
+# subnet/IP thiết bị, ví dụ ["192.168.10.0/24"]. Không dùng trên Internet.
+[network]
+udp_bind = "192.168.16.128"
+http_bind = "127.0.0.1"
+allowed_udp_sources = ["192.168.16.0/24"]
+max_udp_datagrams_per_sec = 10000
+
+[[nodes]]
+id = 1
+pos = [-4.5, 2.30, -4.5]
+mac = "aa:bb:cc:dd:ee:01"
+# Với topology colocated_tx, khai báo MAC của máy phát đặt sát node nếu khác
+# MAC trên. Mesh dùng `mac` để nhận diện node đang phát.
+# tx_mac = "aa:bb:cc:dd:ef:01"
+
+[[nodes]]
+id = 2
+pos = [4.5, 2.50, -4.5]
+mac = "aa:bb:cc:dd:ee:02"
+
+[[nodes]]
+id = 3
+pos = [0.0, 2.40, 4.5]
+mac = "aa:bb:cc:dd:ee:03"
+
+[ap]
+pos = [0.0, 2.70, 0.0]
+mac = "02:00:00:aa:bb:cc"
+
+[calibration]
+default_chest_height = 1.2
+# Chỉ bật khi các số dưới đây là phép đo FTM/ToF độc lập lúc khởi động.
+self_survey = false
+self_survey_threshold_m = 0.3
+# node_los_m = [d12, d13, d23]
+# ap_los_m = [ap_to_n1, ap_to_n2, ap_to_n3]
