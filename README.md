@@ -64,8 +64,8 @@ Nếu không có `liburing`, FastC2 tự động sử dụng `recvmmsg` làm bac
 ## Cài đặt
 
 ```bash
-git clone 
-cd wifi_sensing
+git clone https://github.com/nightrain09/FastC-demo.git
+cd FastC-demo
 
 cmake --preset release
 cmake --build --preset release --parallel
@@ -124,6 +124,12 @@ Mở terminal khác và chạy:
   --ap 0,2.70,0 \
   --person 15,1.0,1.2,-0.5
 ```
+
+Ví dụ trên phát dữ liệu **mô phỏng** với `--subcarriers 1024` và
+`--bandwidth 320`, tức băng thông rộng hơn nhiều so với thiết bị thật, nhằm thử
+nghiệm cả đường định vị 3D. Node ESP32 trong `iot/main.cpp` chỉ gửi tối đa 64
+sóng mang ở 20 hoặc 40 MHz; với phần cứng thật, hệ thống chỉ cho kết quả hiện
+diện, chuyển động và nhịp thở.
 
 ### 4. Mở giao diện
 
@@ -208,6 +214,11 @@ mac = "02:00:00:aa:bb:cc"
 | 40 MHz | 7,50 m | Phân tích đỉnh trễ và chẩn đoán đường truyền |
 | 160 MHz | 1,88 m | Định vị 3D thô |
 | 320 MHz | 0,94 m | Định vị 3D với độ phân giải tốt hơn |
+
+Độ phân giải trong bảng là giới hạn lý thuyết. Firmware ESP32 mẫu chỉ phát ở 20
+hoặc 40 MHz, nên với phần cứng thật chỉ đạt được mức hiện diện, chuyển động và
+nhịp thở. FastC2 không suy diễn tọa độ khi phép đo không đủ độ phân giải; API trả
+về `position: null`.
 
 ## API
 
