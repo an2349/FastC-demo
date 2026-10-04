@@ -125,9 +125,6 @@ Mở terminal khác và chạy:
   --person 15,1.0,1.2,-0.5
 ```
 
-Tọa độ node và AP truyền cho `csi_synth` phải trùng với tọa độ trong
-`config/site.toml`.
-
 ### 4. Mở giao diện
 
 Truy cập:
@@ -144,12 +141,7 @@ curl http://127.0.0.1:8765/api/v1/persons
 
 ## Kết nối node ESP32
 
-Firmware mẫu nằm tại `iot/main.cpp`. Trước khi nạp firmware, cần thay các giá
-trị sau cho phù hợp với mạng triển khai:
-
-- `ssid` và `password`
-- `serverIP` và `serverPort`
-- `NODE_ID` cho từng thiết bị
+Firmware mẫu nằm tại `iot/main.cpp`.
 
 Trên máy chạy FastC2, cập nhật `config/site.toml`:
 
@@ -162,8 +154,6 @@ max_udp_datagrams_per_sec = 10000
 ```
 
 Mỗi node trong `[[nodes]]` phải có đúng `id`, địa chỉ MAC và tọa độ lắp đặt.
-
-> Không commit SSID, mật khẩu Wi-Fi hoặc thông tin mạng thật lên repository.
 
 ## Cấu hình hiện trường
 
@@ -208,8 +198,6 @@ pos = [0.0, 2.70, 0.0]
 mac = "02:00:00:aa:bb:cc"
 ```
 
-Sau khi thay đổi cấu hình, khởi động lại `fastc2` để áp dụng.
-
 ## Khả năng theo băng thông
 
 Độ phân giải cự ly phụ thuộc trực tiếp vào băng thông CSI:
@@ -220,8 +208,6 @@ Sau khi thay đổi cấu hình, khởi động lại `fastc2` để áp dụng.
 | 40 MHz | 7,50 m | Phân tích đỉnh trễ và chẩn đoán đường truyền |
 | 160 MHz | 1,88 m | Định vị 3D thô |
 | 320 MHz | 0,94 m | Định vị 3D với độ phân giải tốt hơn |
-
-FastC2 không suy diễn tọa độ từ dữ liệu 20 MHz nếu phép đo không đủ độ phân giải.
 
 ## API
 
@@ -257,8 +243,6 @@ Phát lại bản ghi:
   --speed 4
 ```
 
-Xem đầy đủ tùy chọn của từng chương trình bằng `--help`.
-
 ## Cấu trúc thư mục
 
 ```text
@@ -272,9 +256,3 @@ tools/           Công cụ synth, record và replay
 iot/             Firmware mẫu cho ESP32
 config/          Cấu hình hiện trường
 ```
-
-## Bảo mật mạng
-
-Luồng UDP CSI hiện không mã hóa và không xác thực. Chỉ nên triển khai FastC2
-trên máy tin cậy hoặc VLAN riêng, giới hạn `allowed_udp_sources` đúng theo IP
-của thiết bị và không mở cổng ingest trực tiếp ra Internet.
